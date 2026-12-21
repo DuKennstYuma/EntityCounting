@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "entitycounting",
+	"version": "${version}",
+	"name": "EntityCounting",
+	"description": "Zählt gefilterte Entities, die du sehen kannst: an dir angeleint, in einem Bereich und in Sichtweite. Rein clientseitig, ohne Automatisierung und ohne Sicht durch Wände.",
+	"authors": [
+		"DuKennstYuma"
+	],
+	"contact": {
+		"sources": "https://github.com/DuKennstYuma/EntityCounting"
+	},
+	"license": "MIT",
+	"icon": "assets/entitycounting/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"io.github.dukennstyuma.entitycounting.EntityCountingClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
