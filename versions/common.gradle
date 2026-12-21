@@ -1,0 +1,69 @@
+// Settings shared by every version subproject. Applied from versions/<mc>/build.gradle
+// after the Loom plugin.
+
+version = "${rootProject.version}+mc${project.minecraft_version}"
+group = rootProject.group
+
+base {
+	archivesName = rootProject.archives_base_name
+}
+
+sourceSets {
+	main {
+		java.srcDir rootProject.file('src/common/java')
+		resources.srcDir rootProject.file('src/common/resources')
+	}
+}
+
+loom {
+	mods {
+		"entitycounting" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+// Automated in-game test (Fabric client gametest): ./gradlew :mc-<version>:runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "entitycounting-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+sourceSets {
+	gametest {
+		java.srcDir rootProject.file('src/commonGametest/java')
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+def javaVersion = (project.java_version as String) as int
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaVersion
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(javaVersion)
+	targetCompatibility = JavaVersion.toVersion(javaVersion)
+}
+
+jar {
+	from(rootProject.file("LICENSE")) {
+		rename { "${it}_entitycounting" }
+	}
+}

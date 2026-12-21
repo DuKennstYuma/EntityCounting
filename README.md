@@ -1,6 +1,6 @@
 # EntityCounting
 
-Eine kleine **Fabric-Client-Mod für Minecraft 26.4.1**, die beim Bauen von Farmen hilft.
+Eine kleine **Fabric-Client-Mod für Minecraft 26.4.1 und 1.21.11**, die beim Bauen von Farmen hilft.
 Sie zählt die Entities, die du sehen kannst, und zeigt die Zahlen in einem kleinen Overlay an:
 
 - **Angeleint:** wie viele Tiere gerade an dir angeleint sind
@@ -53,24 +53,40 @@ nicht belegt). Die Einstellungen werden in `config/entitycounting.json` gespeich
 
 ## Installation
 
-1. [Fabric Loader](https://fabricmc.net/use/) (0.20.1 oder neuer) für Minecraft 26.4.1 installieren
-2. [Fabric API](https://modrinth.com/mod/fabric-api) für 26.4.1 in den `mods`-Ordner legen
-3. `entitycounting-<version>.jar` in den `mods`-Ordner legen
+Es gibt eine `.jar` pro Minecraft-Version. Die Versionsnummer steht im Dateinamen:
+
+| Minecraft | Datei | Java |
+| --- | --- | --- |
+| 26.4.1 | `entitycounting-<version>+mc26.4.1.jar` | 25 |
+| 1.21.11 | `entitycounting-<version>+mc1.21.11.jar` | 21 |
+
+1. [Fabric Loader](https://fabricmc.net/use/) (0.20.1 oder neuer) für deine Minecraft-Version installieren
+2. [Fabric API](https://modrinth.com/mod/fabric-api) für dieselbe Version in den `mods`-Ordner legen
+3. Die passende `entitycounting-…jar` in den `mods`-Ordner legen
 
 ## Selbst bauen
 
-Du brauchst Java 25.
+Zum Bauen brauchst du Java 25 (auch für die 1.21.11-Version).
 
 ```sh
-./gradlew build
+./gradlew build collectJars
 ```
 
-Die fertige Mod liegt danach in `build/libs/entitycounting-<version>.jar`.
+Die fertigen Mods für beide Versionen liegen danach in `build/libs/`.
+
+### Aufbau des Projekts
+
+| Ordner | Inhalt |
+| --- | --- |
+| `src/common` | gemeinsamer Code für alle Versionen: Zählen, Sichtprüfung, Befehle, Einstellungen, HUD-Layout |
+| `src/commonGametest` | gemeinsamer Ingame-Test |
+| `versions/26.4.1`, `versions/1.21.11` | nur das Versionsabhängige: Einstiegspunkt (Taste, HUD-Zeichnen), `Compat`, `fabric.mod.json` |
 
 ### Automatischer Ingame-Test
 
 ```sh
-./gradlew runClientGameTest
+./gradlew :mc-26.4.1:runClientGameTest
+./gradlew :mc-1.21.11:runClientGameTest
 ```
 
 Der Test startet Minecraft, baut in einer Superflat-Welt eine kleine Szene auf (Schafe im Freien,

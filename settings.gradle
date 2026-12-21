@@ -9,5 +9,11 @@ pluginManagement {
 	}
 }
 
-// Should match your modid
 rootProject.name = 'entitycounting'
+
+// One subproject per supported Minecraft version. They share the code in src/common
+// and only keep the version-specific parts (HUD drawing, registration, Compat) in versions/<mc>.
+['26.4.1', '1.21.11'].each { mc ->
+	include "mc-$mc"
+	project(":mc-$mc").projectDir = file("versions/$mc")
+}
