@@ -21,7 +21,7 @@ Die Mod ist bewusst so gebaut, dass sie keinen unfairen Vorteil verschafft:
   Gitter blockieren die Sicht nicht. Das gilt auch für angeleinte Tiere.
 - **Höchstens 128 Blöcke** Entfernung, unsichtbare Entities zählen nicht.
 - **Keine Spieler:** Spieler werden nie gezählt und lassen sich auch nicht zum Filter hinzufügen.
-- **Rein clientseitig:** Die Mod schickt keine eigenen Pakete an den Server. Alle `/ec`-Befehle
+- **Rein clientseitig:** Die Mod schickt keine eigenen Pakete an den Server. Alle `/entcount`-Befehle
   laufen nur bei dir.
 - **Keine Automatisierung:** kein Auto-Farming, kein automatisches Anleinen, keine Makros.
 - **Kein ESP:** nichts wird hervorgehoben oder durch Wände angezeigt, es gibt nur die Zahlen.
@@ -33,21 +33,21 @@ Die Sichtprüfung steckt in
 
 | Befehl | Wirkung |
 | --- | --- |
-| `/ec` | Hilfe anzeigen |
-| `/ec filter add <entity>` | Entity-Typ zum Filter hinzufügen, z. B. `/ec filter add sheep` |
-| `/ec filter remove <entity>` | Entity-Typ aus dem Filter entfernen |
-| `/ec filter clear` | Filter leeren: dann werden alle Mobs gezählt |
-| `/ec filter list` | Filter anzeigen |
-| `/ec area radius <blöcke>` | Bereich = Kugel um dich (1–128 Blöcke) |
-| `/ec area pos1` / `/ec area pos2` | Ecke einer Box an deiner aktuellen Position setzen |
-| `/ec area box x1 y1 z1 x2 y2 z2` | Box per Koordinaten festlegen |
-| `/ec area off` | Bereich ausschalten |
-| `/ec area` | aktuellen Bereich anzeigen |
-| `/ec hud` / `/ec hud on` / `/ec hud off` | Anzeige umschalten |
-| `/ec hud corner <top_left\|top_right\|bottom_left\|bottom_right>` | Ecke der Anzeige wählen |
-| `/ec status` | aktuelle Zahlen im Chat ausgeben |
+| `/entcount` | Hilfe anzeigen |
+| `/entcount filter add <entity>` | Entity-Typ zum Filter hinzufügen, z. B. `/entcount filter add sheep` |
+| `/entcount filter remove <entity>` | Entity-Typ aus dem Filter entfernen |
+| `/entcount filter clear` | Filter leeren: dann werden alle Mobs gezählt |
+| `/entcount filter list` | Filter anzeigen |
+| `/entcount area radius <blöcke>` | Bereich = Kugel um dich (1–128 Blöcke) |
+| `/entcount area pos1` / `/entcount area pos2` | Ecke einer Box an deiner aktuellen Position setzen |
+| `/entcount area box x1 y1 z1 x2 y2 z2` | Box per Koordinaten festlegen |
+| `/entcount area off` | Bereich ausschalten |
+| `/entcount area` | aktuellen Bereich anzeigen |
+| `/entcount hud` / `/entcount hud on` / `/entcount hud off` | Anzeige umschalten |
+| `/entcount hud corner <top_left\|top_right\|bottom_left\|bottom_right>` | Ecke der Anzeige wählen |
+| `/entcount status` | aktuelle Zahlen im Chat ausgeben |
 
-`/entitycounting` funktioniert genauso wie `/ec`. Unter *Optionen → Steuerung → Tastenbelegung →
+`/entitycounting` funktioniert genauso wie `/entcount`. Unter *Optionen → Steuerung → Tastenbelegung →
 EntityCounting* kannst du eine Taste zum Ein- und Ausblenden der Anzeige festlegen (standardmäßig
 nicht belegt). Die Einstellungen werden in `config/entitycounting.json` gespeichert.
 
@@ -75,7 +75,7 @@ Die fertige Mod liegt danach in `build/libs/entitycounting-<version>.jar`.
 
 Der Test startet Minecraft, baut in einer Superflat-Welt eine kleine Szene auf (Schafe im Freien,
 hinter einer Steinwand, hinter Glas, in einer geschlossenen Steinbox, ein angeleintes Schaf und eine
-Kuh) und prüft über die echten `/ec`-Befehle, dass die Zahlen stimmen.
+Kuh) und prüft über die echten `/entcount`-Befehle, dass die Zahlen stimmen.
 
 ## Lizenz
 

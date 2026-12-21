@@ -2,6 +2,7 @@ package io.github.dukennstyuma.entitycounting.test;
 
 import io.github.dukennstyuma.entitycounting.CountConfig;
 import io.github.dukennstyuma.entitycounting.EntityCounter;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -66,9 +67,14 @@ public class EntityCountingClientGameTest implements FabricClientGameTest {
 				config.areaMode = CountConfig.AreaMode.OFF;
 				config.hudVisible = true;
 				config.hudCorner = CountConfig.Corner.TOP_LEFT;
-				client.player.connection.sendCommand("ec filter add sheep");
+				client.player.connection.sendCommand("entcount filter add sheep");
 			});
 			context.waitTicks(25);
+
+			check(context.computeOnClient(client -> ClientCommands.getActiveDispatcher().getRoot().getChild("ec") == null),
+					"no client command named 'ec' (would hide the HugoSMP server command)");
+			check(context.computeOnClient(client -> ClientCommands.getActiveDispatcher().getRoot().getChild("entcount") != null),
+					"client command 'entcount' is registered");
 
 			EntityCounter.Result result = latest(context);
 			check(CountConfig.get().filter.contains("minecraft:sheep"), "filter contains sheep");
@@ -76,27 +82,27 @@ public class EntityCountingClientGameTest implements FabricClientGameTest {
 			check(result.leashed() == 1, "leashed sheep = 1, got " + result.leashed());
 			check(!result.areaActive(), "area is off");
 
-			command(context, "ec area radius 5");
+			command(context, "entcount area radius 5");
 			result = latest(context);
 			check(result.areaActive(), "radius area active");
 			check(result.inArea() == 4, "sheep within radius 5 = 4, got " + result.inArea());
 
-			command(context, "ec area box -2 -61 3 3 -58 6");
+			command(context, "entcount area box -2 -61 3 3 -58 6");
 			result = latest(context);
 			check(result.inArea() == 3, "sheep in box = 3, got " + result.inArea());
 			context.takeScreenshot("entitycounting-sheep");
 
-			command(context, "ec filter clear");
+			command(context, "entcount filter clear");
 			result = latest(context);
 			check(result.visible() == 6, "visible mobs with empty filter = 6 (5 sheep + cow), got " + result.visible());
 			check(result.perType().size() == 2, "two types in breakdown, got " + result.perType().size());
 
-			command(context, "ec filter add player");
+			command(context, "entcount filter add player");
 			check(CountConfig.get().filter.isEmpty(), "player must be rejected by the filter");
 
-			command(context, "ec filter add cow");
-			command(context, "ec filter add sheep");
-			command(context, "ec area radius 5");
+			command(context, "entcount filter add cow");
+			command(context, "entcount filter add sheep");
+			command(context, "entcount area radius 5");
 			context.takeScreenshot("entitycounting-cow-and-sheep");
 
 			// Leave a clean config behind.

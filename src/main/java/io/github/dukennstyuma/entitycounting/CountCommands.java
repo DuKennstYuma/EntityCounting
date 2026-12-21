@@ -25,9 +25,12 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 /**
- * Client-side commands: /ec (alias /entitycounting). They never reach the server.
+ * Client-side commands: /entcount (alias /entitycounting). They never reach the server.
  */
 public final class CountCommands {
+	/** Not "ec": that name is already a server command on HugoSMP, and a client command would hide it. */
+	public static final String COMMAND = "entcount";
+
 	private CountCommands() {
 	}
 
@@ -40,7 +43,7 @@ public final class CountCommands {
 	};
 
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-		LiteralArgumentBuilder<FabricClientCommandSource> root = literal("ec")
+		LiteralArgumentBuilder<FabricClientCommandSource> root = literal(COMMAND)
 				.executes(CountCommands::help)
 				.then(literal("help").executes(CountCommands::help))
 				.then(literal("status").executes(CountCommands::status))
@@ -79,8 +82,8 @@ public final class CountCommands {
 								.then(literal("bottom_left").executes(ctx -> hudCorner(ctx, CountConfig.Corner.BOTTOM_LEFT)))
 								.then(literal("bottom_right").executes(ctx -> hudCorner(ctx, CountConfig.Corner.BOTTOM_RIGHT)))));
 
-		var ec = dispatcher.register(root);
-		dispatcher.register(literal("entitycounting").executes(CountCommands::help).redirect(ec));
+		var main = dispatcher.register(root);
+		dispatcher.register(literal("entitycounting").executes(CountCommands::help).redirect(main));
 	}
 
 	// ---- help & status ----
@@ -88,16 +91,16 @@ public final class CountCommands {
 	private static int help(CommandContext<FabricClientCommandSource> ctx) {
 		FabricClientCommandSource source = ctx.getSource();
 		source.sendFeedback(prefix().append(Component.literal("Befehle:").withStyle(ChatFormatting.GOLD)));
-		helpLine(source, "/ec filter add <entity>", "Entity-Typ zum Filter hinzufügen");
-		helpLine(source, "/ec filter remove <entity>", "Entity-Typ entfernen");
-		helpLine(source, "/ec filter clear", "Filter leeren (zählt dann alle Mobs)");
-		helpLine(source, "/ec filter list", "Filter anzeigen");
-		helpLine(source, "/ec area radius <blöcke>", "Bereich = Kugel um dich");
-		helpLine(source, "/ec area pos1 | pos2", "Box-Ecke an deiner Position setzen");
-		helpLine(source, "/ec area box x1 y1 z1 x2 y2 z2", "Box per Koordinaten");
-		helpLine(source, "/ec area off", "Bereich ausschalten");
-		helpLine(source, "/ec hud [on|off|corner …]", "Anzeige steuern");
-		helpLine(source, "/ec status", "Aktuelle Zahlen im Chat");
+		helpLine(source, "/" + COMMAND + " filter add <entity>", "Entity-Typ zum Filter hinzufügen");
+		helpLine(source, "/" + COMMAND + " filter remove <entity>", "Entity-Typ entfernen");
+		helpLine(source, "/" + COMMAND + " filter clear", "Filter leeren (zählt dann alle Mobs)");
+		helpLine(source, "/" + COMMAND + " filter list", "Filter anzeigen");
+		helpLine(source, "/" + COMMAND + " area radius <blöcke>", "Bereich = Kugel um dich");
+		helpLine(source, "/" + COMMAND + " area pos1 | pos2", "Box-Ecke an deiner Position setzen");
+		helpLine(source, "/" + COMMAND + " area box x1 y1 z1 x2 y2 z2", "Box per Koordinaten");
+		helpLine(source, "/" + COMMAND + " area off", "Bereich ausschalten");
+		helpLine(source, "/" + COMMAND + " hud [on|off|corner …]", "Anzeige steuern");
+		helpLine(source, "/" + COMMAND + " status", "Aktuelle Zahlen im Chat");
 		source.sendFeedback(Component.literal("Gezählt wird nur, was du direkt sehen kannst (max. "
 				+ EntityCounter.MAX_DISTANCE + " Blöcke, nichts hinter Wänden, keine Spieler).").withStyle(ChatFormatting.GRAY));
 		return Command.SINGLE_SUCCESS;
@@ -312,6 +315,6 @@ public final class CountCommands {
 	}
 
 	static MutableComponent prefix() {
-		return Component.literal("").append(Component.literal("[EC] ").withStyle(ChatFormatting.DARK_AQUA));
+		return Component.literal("").append(Component.literal("[EntCount] ").withStyle(ChatFormatting.DARK_AQUA));
 	}
 }

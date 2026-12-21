@@ -20,7 +20,7 @@ import java.util.Map;
 
 /**
  * Counts the filtered entities the player can see. Runs a few times per second on the client tick and
- * keeps the latest result for the HUD and the /ec status command.
+ * keeps the latest result for the HUD and the /entcount status command.
  */
 public final class EntityCounter {
 	/** Entities farther away than this are never counted (in blocks). */
