@@ -60,6 +60,8 @@ Es gibt eine `.jar` pro Minecraft-Version. Die Versionsnummer steht im Dateiname
 | 26.4.1 | `entitycounting-<version>+mc26.4.1.jar` | 25 |
 | 1.21.11 | `entitycounting-<version>+mc1.21.11.jar` | 21 |
 
+Die fertigen Dateien liegen im Ordner [`downloads/`](downloads). Datei öffnen und rechts oben auf das Download-Symbol klicken.
+
 1. [Fabric Loader](https://fabricmc.net/use/) (0.20.1 oder neuer) für deine Minecraft-Version installieren
 2. [Fabric API](https://modrinth.com/mod/fabric-api) für dieselbe Version in den `mods`-Ordner legen
 3. Die passende `entitycounting-…jar` in den `mods`-Ordner legen
